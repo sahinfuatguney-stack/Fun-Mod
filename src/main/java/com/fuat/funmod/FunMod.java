@@ -43,6 +43,9 @@ public final class FunMod implements ModInitializer {
 
     public static final Block LUCKY_BLOCK = registerBlock("lucky_block",
             new LuckyBlock(AbstractBlock.Settings.copy(Blocks.GOLD_BLOCK).strength(1.8F).luminance(state -> 5)));
+    // Compatibility block migrated from the old 26.2 branch's funmod:surprise_box id.
+    public static final Block SURPRISE_BOX = registerBlock("surprise_box",
+            new LuckyBlock(AbstractBlock.Settings.copy(Blocks.GOLD_BLOCK).strength(1.8F).luminance(state -> 5)));
     public static final Block RAINBOW_BLOCK = registerBlock("rainbow_block",
             new Block(AbstractBlock.Settings.copy(Blocks.AMETHYST_BLOCK).strength(1.5F).luminance(state -> 8)));
     public static final Block JEWELRY_CASE = registerBlock("jewelry_case",
@@ -51,6 +54,7 @@ public final class FunMod implements ModInitializer {
             new CashRegisterBlock(AbstractBlock.Settings.copy(Blocks.COPPER_BLOCK).strength(2.0F).luminance(state -> 4)));
 
     public static final Item LUCKY_BLOCK_ITEM = registerBlockItem("lucky_block", LUCKY_BLOCK);
+    public static final Item SURPRISE_BOX_ITEM = registerBlockItem("surprise_box", SURPRISE_BOX);
     public static final Item RAINBOW_BLOCK_ITEM = registerBlockItem("rainbow_block", RAINBOW_BLOCK);
     public static final Item JEWELRY_CASE_ITEM = registerBlockItem("jewelry_case", JEWELRY_CASE);
     public static final Item CASH_REGISTER_ITEM = registerBlockItem("cash_register", CASH_REGISTER);
@@ -85,6 +89,7 @@ public final class FunMod implements ModInitializer {
             .displayName(Text.literal("Fun-Mod 2.0"))
             .entries((context, entries) -> {
                 entries.add(LUCKY_BLOCK_ITEM);
+                entries.add(SURPRISE_BOX_ITEM);
                 entries.add(RAINBOW_BLOCK_ITEM);
                 entries.add(STORM_SHARD);
                 entries.add(STORM_GOLEM_SUMMON);

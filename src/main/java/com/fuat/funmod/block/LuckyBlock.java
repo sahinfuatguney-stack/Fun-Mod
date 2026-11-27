@@ -23,7 +23,7 @@ public final class LuckyBlock extends Block {
     @Override
     public BlockState onBreak(World world, BlockPos pos, BlockState state, PlayerEntity player) {
         if (world instanceof ServerWorld serverWorld && !player.isCreative()) {
-            switch (world.getRandom().nextInt(10)) {
+            switch (world.getRandom().nextInt(11)) {
                 case 0 -> {
                     drop(world, pos, new ItemStack(Items.DIAMOND, 3));
                     player.sendMessage(Text.literal("§bŞanslı gün! 3 elmas kazandın."), true);
@@ -63,6 +63,10 @@ public final class LuckyBlock extends Block {
                     player.addStatusEffect(new StatusEffectInstance(StatusEffects.SPEED, 400, 1));
                     player.addStatusEffect(new StatusEffectInstance(StatusEffects.JUMP_BOOST, 400, 1));
                     player.sendMessage(Text.literal("§bRüzgâr gibi hızlısın!"), true);
+                }
+                case 9 -> {
+                    EntityType.LIGHTNING_BOLT.spawn(serverWorld, pos.up(), SpawnReason.TRIGGERED);
+                    player.sendMessage(Text.literal("§eYıldırım düştü!"), true);
                 }
                 default -> {
                     player.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 200, 1));
