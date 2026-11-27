@@ -7,6 +7,7 @@ import net.minecraft.entity.EntityType;
 import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.passive.VillagerEntity;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.ItemUsageContext;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
@@ -55,6 +56,9 @@ public final class CashRegisterBlock extends Block {
             spawned++;
         }
 
+        if (spawned > 0 && !player.isCreative()) {
+            player.getMainHandStack().decrement(1);
+        }
         player.sendMessage(Text.literal("Dükkân açıldı! " + spawned + " müşteri geldi. Ödeme için müşteriye kasanın yakınında sağ tıkla."), false);
         return ActionResult.SUCCESS;
     }

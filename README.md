@@ -6,10 +6,11 @@ The original `26.2` branch is untouched. Work for this version is on `fun-mod-2.
 
 ## Implemented in this prototype
 - Separate **Fun-Mod 2.0** creative inventory tab
-- Custom Lucky Block outcomes and a Rainbow Block
+- Custom Lucky Block with 10 possible outcomes: resources, golden apples, friendly chickens, movement boosts, and a few unlucky surprises
+- Rainbow Block
 - Jewelry items: gold bracelet, necklace, four effect earrings, dollar and euro
 - Decorative jewelry-case block and a mannequin item that places an armor stand
-- Cash register + shop key: summon three customers; interact with them near the register to receive emerald, dollar or euro payments; they disappear after paying
+- Cash register + shop key: summon up to three customers; the key is consumed when customers successfully appear; interact with them near the register to receive emerald, dollar or euro payments
 - Reusable travel seals for **Netherstorm** and **Luck Realm**. Netherstorm travel triggers a thunderstorm.
 - Summon items with crafting recipes for a named Iron Golem, named Warden boss and wandering trader
 - Recipes, block/item models, Turkish and English names, custom pixel-art PNG textures, and a jewelry-shop chest loot table
