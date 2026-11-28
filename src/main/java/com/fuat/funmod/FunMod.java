@@ -171,7 +171,9 @@ public final class FunMod implements ModInitializer {
 
     private static void applyEarringEffects(ServerPlayerEntity player) {
         ItemStack head = player.getEquippedStack(EquipmentSlot.HEAD);
-        if (head.isOf(GOLD_EARRING)) player.getHungerManager().add(1, 1.0F);
+        if (head.isOf(GOLD_EARRING) && player.getEntityWorld().getTime() % 600L == 0L) {
+            player.getHungerManager().add(1, 0.2F);
+        }
         if (head.isOf(DIAMOND_EARRING)) refresh(player, StatusEffects.STRENGTH, 0);
         if (head.isOf(EMERALD_EARRING)) refresh(player, StatusEffects.HERO_OF_THE_VILLAGE, 0);
         if (head.isOf(REDSTONE_EARRING)) refresh(player, StatusEffects.RESISTANCE, 0);
