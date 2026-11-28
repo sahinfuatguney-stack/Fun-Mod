@@ -1,6 +1,6 @@
 # Fun-Mod 2.0
 
-**Minecraft Java 1.21.11 · Fabric · Java 21**
+**Minecraft Java 1.21.11 · Fabric · Java 21 game runtime**
 
 Fun-Mod 2.0 brings together lucky blocks, jewelry crafting, a shop system, and two custom dimensions.
 
@@ -23,7 +23,9 @@ The summoned mobs currently use vanilla models with custom names and effects. Th
 
 ## Build on Windows
 
-1. Install Java 21.
+Gradle for this project requires Java 25 to run the build tools. The generated mod is still compiled for Java 21 and is intended to run with Minecraft 1.21.11 on Java 21.
+
+1. Install a Java 25 JDK for building.
 2. Open the project folder in a terminal.
 3. Run:
 
