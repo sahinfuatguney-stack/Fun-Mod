@@ -12,6 +12,7 @@ import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
+import net.minecraft.util.Hand;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.Heightmap;
 import net.minecraft.world.World;
@@ -27,13 +28,23 @@ public final class DimensionTokenItem extends Item {
     }
 
     @Override
-    public ActionResult useOnBlock(ItemUsageContext context) {
-        PlayerEntity user = context.getPlayer();
-        if (!(user instanceof ServerPlayerEntity player)) {
+    public ActionResult use(World world, PlayerEntity user, Hand hand) {
+        if (!(world instanceof ServerWorld currentWorld) || !(user instanceof ServerPlayerEntity player)) {
             return ActionResult.SUCCESS;
         }
+        return travel(player, currentWorld);
+    }
 
-        ServerWorld currentWorld = (ServerWorld) player.getEntityWorld();
+    @Override
+    public ActionResult useOnBlock(ItemUsageContext context) {
+        if (!(context.getWorld() instanceof ServerWorld currentWorld)
+                || !(context.getPlayer() instanceof ServerPlayerEntity player)) {
+            return ActionResult.SUCCESS;
+        }
+        return travel(player, currentWorld);
+    }
+
+    private ActionResult travel(ServerPlayerEntity player, ServerWorld currentWorld) {
         MinecraftServer server = currentWorld.getServer();
         ServerWorld destination = currentWorld.getRegistryKey().equals(destinationKey)
                 ? server.getOverworld()
@@ -44,15 +55,29 @@ public final class DimensionTokenItem extends Item {
             return ActionResult.SUCCESS;
         }
 
-        BlockPos top = destination.getTopPosition(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, new BlockPos(0, 0, 0));
+        BlockPos top = destination.getTopPosition(
+                Heightmap.Type.MOTION_BLOCKING_NO_LEAVES,
+                new BlockPos(0, 0, 0)
+        );
+
         if (destination.getRegistryKey().equals(FunMod.NETHERSTORM_WORLD)) {
             destination.setWeather(0, 1800, true, true);
         }
 
-        player.teleport(destination, top.getX() + 0.5, top.getY() + 1.0, top.getZ() + 0.5,
-                Set.of(), player.getYaw(), player.getPitch(), true);
+        player.teleport(
+                destination,
+                top.getX() + 0.5,
+                top.getY() + 1.0,
+                top.getZ() + 0.5,
+                Set.of(),
+                player.getYaw(),
+                player.getPitch(),
+                true
+        );
+
         player.sendMessage(Text.literal(destination.getRegistryKey().equals(World.OVERWORLD)
-                ? "Ana dünyaya döndün." : dimensionName + " boyutuna geçtin!"), false);
+                ? "Ana dünyaya döndün."
+                : dimensionName + " boyutuna geçtin!"), false);
         return ActionResult.SUCCESS;
     }
 }
