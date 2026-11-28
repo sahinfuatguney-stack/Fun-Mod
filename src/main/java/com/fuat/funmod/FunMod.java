@@ -43,7 +43,6 @@ public final class FunMod implements ModInitializer {
 
     public static final Block LUCKY_BLOCK = registerBlock("lucky_block",
             new LuckyBlock(AbstractBlock.Settings.copy(Blocks.GOLD_BLOCK).strength(1.8F).luminance(state -> 5)));
-    // Compatibility block migrated from the old 26.2 branch's funmod:surprise_box id.
     public static final Block SURPRISE_BOX = registerBlock("surprise_box",
             new LuckyBlock(AbstractBlock.Settings.copy(Blocks.GOLD_BLOCK).strength(1.8F).luminance(state -> 5)));
     public static final Block RAINBOW_BLOCK = registerBlock("rainbow_block",
