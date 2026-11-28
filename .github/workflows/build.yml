@@ -18,15 +18,15 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Set up Java 21
+      - name: Set up Java 25 for Gradle
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '25'
           cache: gradle
       - name: Make Gradle wrapper executable
         run: chmod +x ./gradlew
-      - name: Build mod JAR
+      - name: Build mod JAR (Java 21 bytecode)
         run: ./gradlew --no-daemon clean build
       - name: Upload ready-to-use JAR
         uses: actions/upload-artifact@v4
