@@ -38,3 +38,4 @@ The JAR is created in `build/libs`.
 ## Download a built JAR
 
 GitHub Actions builds this branch automatically. Open the repository's **Actions** tab, select the latest `build-fun-mod` run, and download the artifact named `Fun-Mod-2.0-Minecraft-1.21.11`. The ZIP contains the mod JAR. Install it in Minecraft's `mods` folder alongside Fabric API.
+
