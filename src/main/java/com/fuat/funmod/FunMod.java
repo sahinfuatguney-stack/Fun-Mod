@@ -38,6 +38,8 @@ import net.minecraft.world.World;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.function.Function;
+
 public final class FunMod implements ModInitializer {
     public static final String MOD_ID = "funmod";
     private static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
@@ -47,15 +49,20 @@ public final class FunMod implements ModInitializer {
     static { LOGGER.info("[FUN-MOD-DIAG] Dimension registry keys completed."); }
 
     public static final Block LUCKY_BLOCK = registerBlock("lucky_block",
-            new LuckyBlock(AbstractBlock.Settings.copy(Blocks.GOLD_BLOCK).strength(1.8F).luminance(state -> 5)));
+            settings -> new LuckyBlock(settings),
+            AbstractBlock.Settings.copy(Blocks.GOLD_BLOCK).strength(1.8F).luminance(state -> 5));
     public static final Block SURPRISE_BOX = registerBlock("surprise_box",
-            new LuckyBlock(AbstractBlock.Settings.copy(Blocks.GOLD_BLOCK).strength(1.8F).luminance(state -> 5)));
+            settings -> new LuckyBlock(settings),
+            AbstractBlock.Settings.copy(Blocks.GOLD_BLOCK).strength(1.8F).luminance(state -> 5));
     public static final Block RAINBOW_BLOCK = registerBlock("rainbow_block",
-            new Block(AbstractBlock.Settings.copy(Blocks.AMETHYST_BLOCK).strength(1.5F).luminance(state -> 8)));
+            Block::new,
+            AbstractBlock.Settings.copy(Blocks.AMETHYST_BLOCK).strength(1.5F).luminance(state -> 8));
     public static final Block JEWELRY_CASE = registerBlock("jewelry_case",
-            new Block(AbstractBlock.Settings.copy(Blocks.GLASS).strength(1.0F).luminance(state -> 2)));
+            Block::new,
+            AbstractBlock.Settings.copy(Blocks.GLASS).strength(1.0F).luminance(state -> 2));
     public static final Block CASH_REGISTER = registerBlock("cash_register",
-            new CashRegisterBlock(AbstractBlock.Settings.copy(Blocks.COPPER_BLOCK).strength(2.0F).luminance(state -> 4)));
+            settings -> new CashRegisterBlock(settings),
+            AbstractBlock.Settings.copy(Blocks.COPPER_BLOCK).strength(2.0F).luminance(state -> 4));
 
     public static final Item LUCKY_BLOCK_ITEM = registerBlockItem("lucky_block", LUCKY_BLOCK);
     public static final Item SURPRISE_BOX_ITEM = registerBlockItem("surprise_box", SURPRISE_BOX);
@@ -63,30 +70,35 @@ public final class FunMod implements ModInitializer {
     public static final Item JEWELRY_CASE_ITEM = registerBlockItem("jewelry_case", JEWELRY_CASE);
     public static final Item CASH_REGISTER_ITEM = registerBlockItem("cash_register", CASH_REGISTER);
 
-    public static final Item GOLD_BRACELET = registerItem("gold_bracelet", new Item(new Item.Settings().maxCount(64)));
-    public static final Item NECKLACE = registerItem("necklace", new Item(new Item.Settings().maxCount(64)));
-    public static final Item DIAMOND_EARRING = registerItem("diamond_earring", new Item(new Item.Settings().maxCount(1).equippable(EquipmentSlot.HEAD)));
-    public static final Item EMERALD_EARRING = registerItem("emerald_earring", new Item(new Item.Settings().maxCount(1).equippable(EquipmentSlot.HEAD)));
-    public static final Item REDSTONE_EARRING = registerItem("redstone_earring", new Item(new Item.Settings().maxCount(1).equippable(EquipmentSlot.HEAD)));
-    public static final Item GOLD_EARRING = registerItem("gold_earring", new Item(new Item.Settings().maxCount(1).equippable(EquipmentSlot.HEAD)));
+    public static final Item GOLD_BRACELET = registerItem("gold_bracelet", Item::new, new Item.Settings().maxCount(64));
+    public static final Item NECKLACE = registerItem("necklace", Item::new, new Item.Settings().maxCount(64));
+    public static final Item DIAMOND_EARRING = registerItem("diamond_earring", Item::new, new Item.Settings().maxCount(1).equippable(EquipmentSlot.HEAD));
+    public static final Item EMERALD_EARRING = registerItem("emerald_earring", Item::new, new Item.Settings().maxCount(1).equippable(EquipmentSlot.HEAD));
+    public static final Item REDSTONE_EARRING = registerItem("redstone_earring", Item::new, new Item.Settings().maxCount(1).equippable(EquipmentSlot.HEAD));
+    public static final Item GOLD_EARRING = registerItem("gold_earring", Item::new, new Item.Settings().maxCount(1).equippable(EquipmentSlot.HEAD));
 
-    public static final Item DOLLAR = registerItem("dollar", new Item(new Item.Settings().maxCount(64)));
-    public static final Item EURO = registerItem("euro", new Item(new Item.Settings().maxCount(64)));
-    public static final Item STORM_SHARD = registerItem("storm_shard", new Item(new Item.Settings().maxCount(64)));
-    public static final Item SHOP_OPEN_KEY = registerItem("shop_open_key", new Item(new Item.Settings().maxCount(1)));
+    public static final Item DOLLAR = registerItem("dollar", Item::new, new Item.Settings().maxCount(64));
+    public static final Item EURO = registerItem("euro", Item::new, new Item.Settings().maxCount(64));
+    public static final Item STORM_SHARD = registerItem("storm_shard", Item::new, new Item.Settings().maxCount(64));
+    public static final Item SHOP_OPEN_KEY = registerItem("shop_open_key", Item::new, new Item.Settings().maxCount(1));
 
     public static final Item NETHERSTORM_TOKEN = registerItem("netherstorm_token",
-            new DimensionTokenItem(new Item.Settings().maxCount(1), NETHERSTORM_WORLD, "Netherstorm"));
+            settings -> new DimensionTokenItem(settings, NETHERSTORM_WORLD, "Netherstorm"),
+            new Item.Settings().maxCount(1));
     public static final Item LUCK_DIMENSION_TOKEN = registerItem("luck_dimension_token",
-            new DimensionTokenItem(new Item.Settings().maxCount(1), LUCK_WORLD, "Şans Evreni"));
+            settings -> new DimensionTokenItem(settings, LUCK_WORLD, "Şans Evreni"),
+            new Item.Settings().maxCount(1));
 
-    public static final Item MANNEQUIN = registerItem("mannequin", new MannequinItem(new Item.Settings().maxCount(16)));
+    public static final Item MANNEQUIN = registerItem("mannequin", MannequinItem::new, new Item.Settings().maxCount(16));
     public static final Item STORM_GOLEM_SUMMON = registerItem("storm_golem_summon",
-            new SummonItem(new Item.Settings().maxCount(16), EntityType.IRON_GOLEM, "Yıldırım Golemi", false));
+            settings -> new SummonItem(settings, EntityType.IRON_GOLEM, "Yıldırım Golemi", false),
+            new Item.Settings().maxCount(16));
     public static final Item STORM_LORD_SUMMON = registerItem("storm_lord_summon",
-            new SummonItem(new Item.Settings().maxCount(16), EntityType.WARDEN, "Yıldırım Lordu", true));
+            settings -> new SummonItem(settings, EntityType.WARDEN, "Yıldırım Lordu", true),
+            new Item.Settings().maxCount(16));
     public static final Item LUCKY_VILLAGER_SUMMON = registerItem("lucky_villager_summon",
-            new SummonItem(new Item.Settings().maxCount(16), EntityType.WANDERING_TRADER, "Şans Köylüsü", false));
+            settings -> new SummonItem(settings, EntityType.WANDERING_TRADER, "Şans Köylüsü", false),
+            new Item.Settings().maxCount(16));
 
     static { LOGGER.info("[FUN-MOD-DIAG] Starting creative-tab construction."); }
     private static final ItemGroup FUN_MOD_GROUP = FabricItemGroup.builder()
@@ -119,21 +131,28 @@ public final class FunMod implements ModInitializer {
 
     static { LOGGER.info("[FUN-MOD-DIAG] Block, item and creative-tab definitions completed."); }
 
-    private static Block registerBlock(String name, Block block) {
+    private static Block registerBlock(String name, Function<AbstractBlock.Settings, Block> factory,
+                                       AbstractBlock.Settings settings) {
+        RegistryKey<Block> key = RegistryKey.of(RegistryKeys.BLOCK, id(name));
         LOGGER.info("[FUN-MOD-DIAG] Registering block: " + name);
-        Block result = Registry.register(Registries.BLOCK, id(name), block);
+        Block block = factory.apply(settings.registryKey(key));
+        Block result = Registry.register(Registries.BLOCK, key, block);
         LOGGER.info("[FUN-MOD-DIAG] Registered block: " + name);
         return result;
     }
     private static Item registerBlockItem(String name, Block block) {
-        LOGGER.info("[FUN-MOD-DIAG] Constructing block item: " + name);
-        Item result = registerItem(name, new BlockItem(block, new Item.Settings()));
-        LOGGER.info("[FUN-MOD-DIAG] Constructed block item: " + name);
+        RegistryKey<Item> key = RegistryKey.of(RegistryKeys.ITEM, id(name));
+        LOGGER.info("[FUN-MOD-DIAG] Registering block item: " + name);
+        Item item = new BlockItem(block, new Item.Settings().useBlockPrefixedTranslationKey().registryKey(key));
+        Item result = Registry.register(Registries.ITEM, key, item);
+        LOGGER.info("[FUN-MOD-DIAG] Registered block item: " + name);
         return result;
     }
-    private static Item registerItem(String name, Item item) {
+    private static Item registerItem(String name, Function<Item.Settings, Item> factory, Item.Settings settings) {
+        RegistryKey<Item> key = RegistryKey.of(RegistryKeys.ITEM, id(name));
         LOGGER.info("[FUN-MOD-DIAG] Registering item: " + name);
-        Item result = Registry.register(Registries.ITEM, id(name), item);
+        Item item = factory.apply(settings.registryKey(key));
+        Item result = Registry.register(Registries.ITEM, key, item);
         LOGGER.info("[FUN-MOD-DIAG] Registered item: " + name);
         return result;
     }
