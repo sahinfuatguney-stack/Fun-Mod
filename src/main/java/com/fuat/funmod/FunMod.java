@@ -44,6 +44,7 @@ public final class FunMod implements ModInitializer {
     static { LOGGER.info("[FUN-MOD-DIAG] Class initialization started."); }
     public static final RegistryKey<World> NETHERSTORM_WORLD = RegistryKey.of(RegistryKeys.WORLD, id("netherstorm"));
     public static final RegistryKey<World> LUCK_WORLD = RegistryKey.of(RegistryKeys.WORLD, id("luck_realm"));
+    static { LOGGER.info("[FUN-MOD-DIAG] Dimension registry keys completed."); }
 
     public static final Block LUCKY_BLOCK = registerBlock("lucky_block",
             new LuckyBlock(AbstractBlock.Settings.copy(Blocks.GOLD_BLOCK).strength(1.8F).luminance(state -> 5)));
@@ -87,6 +88,7 @@ public final class FunMod implements ModInitializer {
     public static final Item LUCKY_VILLAGER_SUMMON = registerItem("lucky_villager_summon",
             new SummonItem(new Item.Settings().maxCount(16), EntityType.WANDERING_TRADER, "Şans Köylüsü", false));
 
+    static { LOGGER.info("[FUN-MOD-DIAG] Starting creative-tab construction."); }
     private static final ItemGroup FUN_MOD_GROUP = FabricItemGroup.builder()
             .icon(() -> new ItemStack(STORM_SHARD))
             .displayName(Text.literal("Fun-Mod 2.0"))
@@ -118,13 +120,22 @@ public final class FunMod implements ModInitializer {
     static { LOGGER.info("[FUN-MOD-DIAG] Block, item and creative-tab definitions completed."); }
 
     private static Block registerBlock(String name, Block block) {
-        return Registry.register(Registries.BLOCK, id(name), block);
+        LOGGER.info("[FUN-MOD-DIAG] Registering block: " + name);
+        Block result = Registry.register(Registries.BLOCK, id(name), block);
+        LOGGER.info("[FUN-MOD-DIAG] Registered block: " + name);
+        return result;
     }
     private static Item registerBlockItem(String name, Block block) {
-        return registerItem(name, new BlockItem(block, new Item.Settings()));
+        LOGGER.info("[FUN-MOD-DIAG] Constructing block item: " + name);
+        Item result = registerItem(name, new BlockItem(block, new Item.Settings()));
+        LOGGER.info("[FUN-MOD-DIAG] Constructed block item: " + name);
+        return result;
     }
     private static Item registerItem(String name, Item item) {
-        return Registry.register(Registries.ITEM, id(name), item);
+        LOGGER.info("[FUN-MOD-DIAG] Registering item: " + name);
+        Item result = Registry.register(Registries.ITEM, id(name), item);
+        LOGGER.info("[FUN-MOD-DIAG] Registered item: " + name);
+        return result;
     }
     public static Identifier id(String path) { return Identifier.of(MOD_ID, path); }
 
