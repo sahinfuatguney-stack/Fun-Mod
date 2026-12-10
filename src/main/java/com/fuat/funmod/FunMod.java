@@ -35,9 +35,13 @@ import net.minecraft.util.ActionResult;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public final class FunMod implements ModInitializer {
     public static final String MOD_ID = "funmod";
+    private static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+    static { LOGGER.info("[FUN-MOD-DIAG] Class initialization started."); }
     public static final RegistryKey<World> NETHERSTORM_WORLD = RegistryKey.of(RegistryKeys.WORLD, id("netherstorm"));
     public static final RegistryKey<World> LUCK_WORLD = RegistryKey.of(RegistryKeys.WORLD, id("luck_realm"));
 
@@ -111,6 +115,8 @@ public final class FunMod implements ModInitializer {
             })
             .build();
 
+    static { LOGGER.info("[FUN-MOD-DIAG] Block, item and creative-tab definitions completed."); }
+
     private static Block registerBlock(String name, Block block) {
         return Registry.register(Registries.BLOCK, id(name), block);
     }
@@ -124,10 +130,13 @@ public final class FunMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        LOGGER.info("[FUN-MOD-DIAG] onInitialize entered.");
         Registry.register(Registries.ITEM_GROUP, id("main"), FUN_MOD_GROUP);
+        LOGGER.info("[FUN-MOD-DIAG] Creative tab registered.");
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) applyEarringEffects(player);
         });
+        LOGGER.info("[FUN-MOD-DIAG] Server tick callback registered.");
         UseEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
             if (!(world instanceof ServerWorld serverWorld)
                     || !(entity instanceof VillagerEntity customer)
@@ -156,6 +165,7 @@ public final class FunMod implements ModInitializer {
             player.sendMessage(Text.literal("Ödeme alındı! Müşteri dükkândan ayrıldı."), true);
             return ActionResult.SUCCESS;
         });
+        LOGGER.info("[FUN-MOD-DIAG] Entity callback registered; initialization completed.");
     }
 
     private static boolean nearRegister(ServerWorld world, BlockPos center) {
